@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bien débuter avec Claude</title>
+<style>
+  :root { --encre:#22262e; --doux:#5d6470; --ligne:#dcdfe5; --fond:#fff; --bloc:#f5f6f8; --bleu:#1f3864; --rouge:#a32525; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--encre); font:17px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 22px 64px; }
+  h1 { font-size:2.1rem; line-height:1.15; margin:0 0 8px; color:var(--bleu); }
+  h2 { font-size:1.35rem; line-height:1.25; margin:44px 0 12px; color:var(--bleu); }
+  h3 { font-size:1.05rem; margin:22px 0 4px; }
+  p { margin:0 0 12px; }
+  .intro { font-size:1.1rem; color:var(--doux); }
+  a { color:#1b5fb0; }
+  ul, ol { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:7px; }
+  .consigne { background:var(--bloc); border:1px solid var(--ligne); border-radius:8px; margin:12px 0 16px; }
+  .consigne pre { margin:0; padding:16px 18px; white-space:pre-wrap; font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  .consigne button { display:block; width:100%; padding:11px; border:0; border-top:1px solid var(--ligne); border-radius:0 0 8px 8px; background:none; color:#1b5fb0; font:600 15px "Segoe UI", system-ui, sans-serif; cursor:pointer; }
+  .consigne button:hover { background:#e9edf3; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:16px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--ligne); }
+  th { color:var(--doux); font-weight:600; font-size:14px; }
+  td:first-child { font-weight:600; width:32%; }
+  .interdit { border:1px solid #e3bcbc; background:#fcf4f4; border-radius:8px; padding:14px 18px 8px; margin:14px 0; }
+  .interdit strong.t { color:var(--rouge); }
+  footer { margin-top:44px; padding-top:14px; border-top:1px solid var(--ligne); color:var(--doux); font-size:14px; }
+  @media (max-width:560px) {
+    body { font-size:16px; } main { padding-top:26px; } h1 { font-size:1.75rem; }
+    table, tbody, tr, td { display:block; width:100%; } thead { display:none; }
+    tr { border-bottom:1px solid var(--ligne); padding:10px 0; } td { border:0; padding:0; } td:first-child { width:100%; }
+  }
+  @media print {
+    @page { size:A4; margin:12mm 16mm; }
+    body { font-size:9.8pt; line-height:1.34; } p { margin-bottom:5pt; } .intro { font-size:10.5pt; } main { max-width:none; padding:0; }
+    h1 { font-size:20pt; } h2 { font-size:13pt; margin:11pt 0 4pt; } h3 { font-size:11pt; margin:6pt 0 1pt; }
+    li { margin-bottom:2pt; } ul { margin-bottom:5pt; } table { font-size:9.5pt; margin:4pt 0 7pt; } th, td { padding:3pt 8pt 3pt 0; } .interdit { padding:7pt 12pt 3pt; margin:6pt 0; } footer { margin-top:10pt; padding-top:5pt; font-size:9pt; }
+    .consigne button { display:none; } .consigne { margin:5pt 0 7pt; } .consigne pre { font-size:9.5pt; line-height:1.3; padding:6pt 10pt; }
+    h2, h3 { break-after:avoid; } .consigne, .interdit, tr, li { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Bien débuter avec Claude</h1>
+<p class="intro">Pour tous les membres du compte Claude du Circus Casino Resort Namur. Dix minutes pour régler votre compte, puis l’essentiel pour en tirer quelque chose d’utile.</p>
+
+<h2>1. Régler votre compte, une seule fois</h2>
+
+<h3>Se connecter au bon compte</h3>
+<p>Ouvrez <a href="https://claude.ai">claude.ai</a> ou l’application Claude, avec votre <strong>adresse professionnelle</strong>. N’utilisez pas de compte personnel pour le travail : les informations du resort n’ont pas le droit d’y aller.</p>
+
+<h3>Dire à Claude qui vous êtes</h3>
+<p>Dans <strong>Paramètres → Your Claude → Instructions</strong>, collez ce texte et complétez la première ligne. Il s’appliquera à toutes vos conversations.</p>
+<div class="consigne">
+<pre id="texte">Je travaille au Circus Casino Resort Namur (Belgique) comme [votre fonction]. Mes tâches principales : [deux ou trois exemples].
+
+- Réponds en français, simplement, la réponse d’abord et l’explication ensuite.
+- N’invente jamais un chiffre, une date, un nom ou une règle. Si tu n’es pas sûr, dis-le et indique ce que je dois vérifier.
+- Quand je te donne un document, dis-moi ce que tu n’as pas pu lire.
+- S’il te manque une information importante, pose-moi une question avant de répondre.</pre>
+<button type="button" id="copier">Copier le texte</button>
+</div>
+
+<h3>Activer la mémoire, ou non</h3>
+<p>Dans <strong>Paramètres → Your Claude</strong>, « Generate memory from chats » permet à Claude de retenir le contexte d’une conversation à l’autre. C’est pratique, mais relisez de temps en temps ce qu’il a retenu et supprimez ce qui est faux ou dépassé.</p>
+
+<h2>2. Demander clairement</h2>
+<p>Écrivez comme si vous confiiez la tâche à un nouveau collègue, compétent mais qui ne connaît rien du dossier.</p>
+<table>
+<thead><tr><th>Trop vague</th><th>Utilisable tout de suite</th></tr></thead>
+<tbody>
+<tr><td>« Réponds à ce mail. »</td><td>« Réponds à ce client mécontent du bruit dans sa chambre. Ton courtois, cinq lignes au plus. Présente des excuses, mais ne promets aucun geste commercial. »</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Donnez le contexte</strong> : pour qui, dans quel but, sous quelle forme.</li>
+<li><strong>Joignez le document</strong> avec le bouton « + », au lieu de le résumer.</li>
+<li><strong>Corrigez sans recommencer</strong> : « plus court », « enlève le deuxième point ».</li>
+<li><strong>Changez de conversation quand vous changez de sujet.</strong> Une conversation trop longue devient moins précise.</li>
+</ul>
+
+<h2>3. Cinq demandes à essayer cette semaine</h2>
+<ul>
+<li>« Résume ce document en dix lignes, puis liste ce qui me demande une action. »</li>
+<li>« Relis ce mail : corrige les fautes et rends-le plus clair, sans changer le sens. »</li>
+<li>« Voici mon tableau. Quelle formule Excel additionne les montants par mois ? Explique-moi où la mettre. »</li>
+<li>« Compare ces deux versions et montre-moi seulement ce qui a changé. »</li>
+<li>« Je dois préparer une réunion sur ce sujet. Pose-moi tes questions une par une, puis propose un ordre du jour. »</li>
+</ul>
+<p>Pour une question sur la maison (règlement de travail, contacts, agenda, infos pratiques), passez par le projet <a href="https://claude.ai/project/01a28894-a8d5-736d-a835-c80ea287795c">Le Resort au quotidien</a>. Claude y répond à partir de nos documents.</p>
+
+<h2>4. Vérifier avant d’utiliser</h2>
+<p>Claude peut se tromper en étant très sûr de lui. Vous restez responsable de ce que vous envoyez.</p>
+<ul>
+<li><strong>Contrôlez toujours</strong> les chiffres, les noms, les dates et les règles citées.</li>
+<li><strong>Demandez la preuve</strong> : « Cite la phrase exacte du document sur laquelle tu t’appuies. »</li>
+<li><strong>Travaillez sur une copie</strong> dès que Claude touche à un fichier.</li>
+</ul>
+
+<h2>5. Les règles du resort</h2>
+<ul>
+<li>Les informations internes restent dans Claude et ChatGPT, sur les <strong>comptes de l’entreprise</strong>.</li>
+<li>L’IA prépare, <strong>un humain décide</strong>.</li>
+<li><strong>Demandez l’accord</strong> de votre responsable ou du référent IA avant de connecter Claude à une boîte mail, un logiciel ou un dossier partagé, et avant de publier à l’extérieur un contenu fait par l’IA.</li>
+</ul>
+<div class="interdit">
+<p><strong class="t">Jamais</strong></p>
+<ul>
+<li>Confier un mot de passe à Claude, ou le laisser agir sur un site de banque, de paiement, de paie ou d’administration.</li>
+<li>Le laisser décider seul pour une personne : recrutement, évaluation, sanction, exclusion, limite de jeu.</li>
+<li>Le laisser modifier ou supprimer sans contrôle des données clients, de jeu ou comptables.</li>
+</ul>
+</div>
+<p>Ce sont les points principaux. La politique IA complète se trouve dans « Le Resort au quotidien » : demandez-y « Ai&#8209;je le droit de… ? ».</p>
+
+<h2>6. Quand ça coince</h2>
+<table>
+<thead><tr><th>Ce qui se passe</th><th>Ce qu’il faut faire</th></tr></thead>
+<tbody>
+<tr><td>La réponse est à côté</td><td>Dites ce qui ne va pas et donnez un exemple du résultat attendu. Après deux essais, ouvrez une nouvelle conversation et reformulez.</td></tr>
+<tr><td>Claude annonce une limite atteinte</td><td>Attendez l’heure indiquée. Rien n’est perdu.</td></tr>
+<tr><td>Claude propose un geste que vous n’avez pas demandé</td><td>Refusez, et demandez-lui de vous expliquer.</td></tr>
+<tr><td>Vous avez un doute ou un incident</td><td>Arrêtez, ne réparez pas seul, et prévenez votre responsable et Christophe Van Kerrebroeck, référent IA.</td></tr>
+</tbody>
+</table>
+
+<h2>7. Et ensuite</h2>
+<ul>
+<li><strong>Vous refaites la même tâche chaque semaine ?</strong> Claude peut sans doute vous en épargner une partie. Parlez-en à Christophe avant de vous lancer : l’onglet « Code » de l’application agit directement sur les fichiers de votre ordinateur, et se découvre mieux à deux.</li>
+<li><strong>Vous voulez approfondir ?</strong> La <a href="https://resortnamur.github.io/formation-IA/">formation IA du resort</a> compte quinze chapitres courts, à lire dans l’ordre que vous voulez.</li>
+</ul>
+
+<footer>Mis à jour le 31 décembre 2026. Les noms des menus changent parfois : si vous ne trouvez pas un réglage, demandez à Christophe.</footer>
+</main>
+<script>
+document.getElementById('copier').addEventListener('click', async function () {
+  var t = document.getElementById('texte').textContent, b = this;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copié'; }
+  catch (e) {
+    var s = getSelection(), r = document.createRange();
+    r.selectNodeContents(document.getElementById('texte')); s.removeAllRanges(); s.addRange(r);
+    b.textContent = document.execCommand('copy') ? 'Copié' : 'Texte sélectionné : faites Ctrl + C';
+  }
+  setTimeout(function () { b.textContent = 'Copier le texte'; }, 2500);
+});
+</script>
+</body>
+</html>
